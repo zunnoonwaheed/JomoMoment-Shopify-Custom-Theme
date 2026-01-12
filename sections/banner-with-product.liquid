@@ -1,0 +1,313 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.image_height == 'adapt' and section.settings.image != blank -%}
+  {%- style -%}
+    @media screen and (max-width: 749px) {
+      #Banner-{{ section.id }}::before,
+      #Banner-{{ section.id }} .banner__media::before,
+      #Banner-{{ section.id }} {
+        {%- if section.settings.mobile_image != blank -%}
+          padding-bottom: {{ 1 | divided_by: section.settings.mobile_image.aspect_ratio | times: 100 }}%;
+        {% else %}
+          padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+        {% endif %}
+        content: '';
+        display: block;
+      }
+    }
+
+    @media screen and (min-width: 750px) {
+      #Banner-{{ section.id }}::before,
+      #Banner-{{ section.id }} .banner__media::before {
+        padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;
+        content: '';
+        display: block;
+      }
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- style -%}
+  #Banner-{{ section.id }}::after {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign full_width = '100vw'
+  assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+
+  if section.settings.image_behavior == 'ambient'
+    assign full_width = '120vw'
+    assign widths = '450, 660, 900, 1320, 1800, 2136, 2400, 3600, 7680'
+  endif
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+  for block in section.blocks
+    if block.type == 'product'
+      assign product_link = block.settings.product.url
+    endif
+  endfor
+-%}
+
+<div
+  id="Banner-{{ section.id }}"
+  class="banner banner-with-product banner--{{ section.settings.image_height }}{% if section.settings.image_height == 'adapt' and section.settings.image != blank %} banner--adapt{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  
+  {%- if section.settings.image != blank -%}
+    <div class="banner__media media{% if section.settings.image == blank and section.settings.mobile_image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      {%- liquid
+        assign image_height = section.settings.image.width | divided_by: section.settings.image.aspect_ratio
+      -%}
+      <picture>
+        {%- if section.settings.mobile_image != blank -%}
+          {% assign image_height_2 = section.settings.mobile_image.width | divided_by: section.settings.mobile_image.aspect_ratio %}
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {{ section.settings.mobile_image | image_url: width: 600 }} 600w,
+              {{ section.settings.mobile_image | image_url: width: 800 }} 800w,
+              {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w"
+            width="{{ section.settings.mobile_image.width }}"
+            height="{{ image_height_2 }}"
+          >
+        {%- endif -%}
+      
+        {{
+          section.settings.image | image_url: width: section.settings.image.width | image_tag: 
+          sizes: full_width,
+          widths: widths,
+          alt: section.settings.image.alt,
+          width: section.settings.image.width,
+          height: image_height,
+          class: 'banner__image',
+          fetchpriority: fetch_priority
+        }}
+      </picture>
+    </div>
+  {% endif %}
+  <div class="banner__product-content full-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {%- if product_link != blank -%}
+      <a class="banner__absolute-link" href="{{ product_link }}">
+        <span class="visually-hidden">see detail’s</span>
+      </a>
+    {%- endif -%}
+    <div class="banner__product-box">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            <h2
+              class="banner__product-heading uppercase inline-richtext {{ block.settings.heading_size }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.heading }}
+            </h2>
+          {%- when 'product' -%}
+            {%- assign product = all_products[block.settings.product] -%}
+            {%- if product != blank -%}
+              <section class="banner__product color-{{ section.settings.color_scheme }} gradient" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+                <div class="banner__product-left">
+                  <div class="banner__info">
+                    <h3 class="banner__product-title uppercase"> {{ product.title }}</h3>
+                    <span>{{ product.price | money }}</span>
+                  </div>
+                  {%- if block.settings.product_description != blank -%}
+                    <div class="inter-font">{{ block.settings.product_description }}</div>
+                  {%- endif -%}
+                  <div class="banner__product-buttons">
+                    {%- if product.has_only_default_variant -%}
+                      {%- assign product_form_id = 'product-form-' | append: section.id -%}
+                      {%- render 'buy-buttons-card',
+                        product: product,
+                        product_form_id: product_form_id,
+                        section_id: section.id
+                      -%}
+                    {%- else -%}
+                      {%- liquid
+                        assign check_against_inventory = true
+                        if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
+                          assign check_against_inventory = false
+                        endif
+                        if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+                          assign quantity_rule_soldout = true
+                        endif
+                      -%}
+                      <a href="{{ product.url }}" class="button center">
+                        {%- if product.selected_or_first_available_variant == null -%}
+                          {{ 'products.product.unavailable' | t }}
+                        {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- else -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- endif -%}
+                      </a>
+                    {%- endif -%}
+                    <a href="{{ product.url }}" class="button button--secondary center">
+                      see detail’s
+                    </a>
+                  </div>
+                </div>
+                <a href="{{ product_link }}" class="banner__product-media" aria-label="see detail’s">
+                  {%- liquid
+                    if block.settings.image != blank
+                      assign image = block.settings.image 
+                      assign image_height = image.width | divided_by: image.aspect_ratio
+                    else 
+                      assign image = product.featured_image
+                      assign image_height = product.featured_image.width | divided_by: product.featured_image.aspect_ratio
+                    endif
+                  -%}
+                  {{
+                    image
+                    | image_url: width: 480
+                    | image_tag:
+                      width: image.width,
+                      height: image_height,
+                      class: 'banner__product-image',
+                      sizes: '85, 142',
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                  }}
+                </a>
+              </section>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Banner with product",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-banner.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image mobile"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.image-banner.settings.image_height.options__1.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.image-banner.settings.image_height.options__2.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.image-banner.settings.image_height.options__3.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.image-banner.settings.image_height.options__4.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.image-banner.settings.image_height.label"
+    },
+    {
+      "type": "select",
+      "id": "image_behavior",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.animation.image_behavior.options__1.label"
+        },
+        {
+          "value": "ambient",
+          "label": "t:sections.all.animation.image_behavior.options__2.label"
+        },
+        {
+          "value": "fixed",
+          "label": "t:sections.all.animation.image_behavior.options__3.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:sections.all.animation.image_behavior.options__4.label"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.all.animation.image_behavior.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.image-banner.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "default": "t:sections.image-banner.blocks.heading.settings.heading.default",
+          "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 1, 
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "richtext",
+          "id": "product_description",
+          "label": "Product description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image",
+          "info": "Optional"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner with product"
+    }
+  ]
+}
+{% endschema %}

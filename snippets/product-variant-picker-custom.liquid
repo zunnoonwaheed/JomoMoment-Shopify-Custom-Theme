@@ -1,0 +1,60 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+{%- unless product.has_only_default_variant -%}
+  {%- if size_chart -%}
+    {{ size_chart }}
+  {%- endif -%}
+  <variant-selects
+    id="variant-selects-{{ section.id }}"
+    data-section="{{ section.id }}"
+  >
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign picker_type = 'button'
+
+        if swatch_count > 0 
+          assign picker_type = 'swatch'
+        endif
+      -%}
+      {%- if picker_type == 'swatch' -%}
+        <fieldset class="js uppercase product-form__input product-form__input--swatch">
+          <legend class="custom-form__label">
+            {{ option.name }}:
+            <span data-selected-value>
+              {{- option.selected_value -}}
+            </span>
+          </legend>
+          {% render 'product-variant-options-custom',
+            product: product,
+            section: section,
+            option: option,
+            picker_type: picker_type
+          %}
+        </fieldset>
+      {%- elsif picker_type == 'button' -%}
+        <fieldset class="js fadded uppercase product-form__input product-form__input--pill">
+          <legend class="custom-form__label">{{ option.name }}</legend>
+          {% render 'product-variant-options-custom',
+            product: product,
+            section: section,
+            option: option,
+            picker_type: picker_type
+          %}
+        </fieldset>
+      {% endif %}
+    {%- endfor -%}
+
+    <script type="application/json" data-selected-variant>
+      {{ product.selected_or_first_available_variant | json }}
+    </script>
+  </variant-selects>
+{%- endunless -%}

@@ -1,0 +1,147 @@
+.image-hidden {
+  opacity: 0;
+  z-index: -1;
+  position: absolute;
+}
+
+.image-hidden + a {
+  z-index: -1;
+}
+
+.product-preview__wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.product-preview__content {
+  margin-top: -31%;
+  height: fit-content;
+}
+
+.product-preview__images {
+  position: relative;
+  border-radius: .8rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.product-preview__image-small {
+  position: relative;
+  border-radius: .4rem;
+  overflow: hidden;
+  width: 40.5dvw;
+  margin: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .product-preview__image-small .product-preview__image {
+    border-radius: .4rem;
+  }
+}
+
+.product-preview__image {
+  transition: opacity 0.3s ease-in-out;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: .8rem;
+}
+
+.product-preview__checkboxes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.product-preview__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-preview__label {
+  font-size: 1.2rem;
+  line-height: 1.4rem;
+  margin-top: 1.2rem;
+}
+
+.product-preview__color-wrapper {
+  cursor: pointer;
+}
+
+.product-preview__color {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-preview__color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  position: relative;
+  background-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.product-preview__color-dot::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--swatch-color);
+  display: block;
+}
+
+.product-preview__color:checked + .product-preview__color-dot {
+  box-shadow: 0 0 0 2px var(--swatch-color);
+}
+
+.product-preview__button {
+  margin-top: 2.4rem;
+  max-width: 80%;
+  width: 100%;
+  min-height: 3.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .product-preview__wrapper {
+    grid-template-columns: minmax(35rem, 20%) minmax(auto, 65%);
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .product-preview__content {
+    position: sticky;
+    top: 9.7rem;
+    margin-top: 0;
+  }
+  
+  body:has(.shopify-section-header-hidden) .product-preview__content {
+    top: 0;
+  }
+
+  .product-preview__images {
+    order: 1;
+  }
+
+  .product-preview__image-small {
+    width: 100%;
+  }
+
+  .product-preview__label {
+    margin-top: 1.6rem;
+  }
+
+  .product-preview__button {
+    margin-top: 3.6rem;
+    min-height: 4.2rem;
+  }
+}

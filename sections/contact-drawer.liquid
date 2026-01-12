@@ -1,0 +1,144 @@
+{{ 'contact-drawer.css' | asset_url | stylesheet_tag }}
+
+<contact-drawer class="contact-drawer__section">
+  <div class="contact-drawer__overlay"></div>
+  <div class="contact-drawer__inner gradient color-{{ settings.cart_color_scheme }}">
+    <div class="contact-drawer__header">
+      <h2 class="contact-drawer__heading uppercase">
+        {{ 'templates.contact.form.title' | t }}
+      </h2>
+      <button
+        class="contact-drawer__close"
+        type="button"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </button>
+    </div>
+    <form id="contactForm" method="POST" action="/contact" accept-charset="UTF-8" class="contact-drawer__form">
+      <!-- Honeypot field — must be hidden -->
+      <div class="visually-hidden">
+        <label for="ContactFormHoneypot">Leave this field empty</label>
+        <input type="text" id="ContactFormHoneypot" name="contact[honeypot]" autocomplete="off">
+      </div>
+      <div class="contact-drawer__data">
+          <div class="contact-drawer__row">
+            <label class="contact-drawer__label uppercase" for="ContactFormName">Name</label>
+            <input
+              class="contact-drawer__input"
+              type="text"
+              id="ContactFormName"
+              name="contact[name]"
+              placeholder="{{ 'templates.contact.form.name' | t }}"
+              required
+            >
+            <span class="contact-drawer__error">Enter the name</span>
+          </div>
+          
+          <div class="contact-drawer__row">
+            <label class="contact-drawer__label uppercase" for="ContactFormEmail">Email</label>
+            <input
+              class="contact-drawer__input"
+              type="email"
+              id="ContactFormEmail"
+              name="contact[email]"
+              placeholder="{{ 'templates.contact.form.email' | t }}"
+              required
+            >
+            <span class="contact-drawer__error">Enter the error email</span>
+          </div>
+      
+          <div class="contact-drawer__row">
+            <label class="contact-drawer__label uppercase" for="ContactFormPhone">Telephone</label>
+            <input
+              class="contact-drawer__input"
+              type="tel"
+              id="ContactFormPhone"
+              name="contact[phone]"
+              placeholder="{{ 'templates.contact.form.phone' | t }}"
+              pattern="^\+?[0-9]{7,15}$"
+              title="Enter a valid phone number (7-15 digits, optional leading +)"
+            >
+            <span class="contact-drawer__error">Enter the error phone number (7–15 digits, optional leading +)</span>
+          </div>
+      
+          <div class="contact-drawer__row">
+            <label class="contact-drawer__label uppercase" for="ContactFormMessage">Message</label>
+            <textarea
+              class="contact-drawer__input"
+              id="ContactFormMessage"
+              name="contact[body]"
+              placeholder="{{ 'templates.contact.form.comment' | t }}"
+              required
+            ></textarea>
+            <span class="contact-drawer__error">Enter the text</span>
+          </div>
+      </div>
+
+      <button type="submit" class="button">{{ 'templates.contact.form.send' | t }}</button>
+    </form>
+
+    <div class="contact-drawer__success hidden">
+      <div class="contact-drawer__success-body">
+        <h2 class="h1 contact-drawer__success-title uppercase">{{ section.settings.success_title | default: '<p>Your<br>form<br>has been<br>sent!</p>' }}</h2>
+        {%- if section.settings.success_text != blank -%}
+          {{ section.settings.success_text }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.success_link_text != blank -%}
+        <a href="{{ section.settings.success_link }}" class="button uppercase">{{ section.settings.success_link_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+</contact-drawer>
+
+{% schema %}
+{
+  "name": "Contact drawer",
+  "class": "contact-drawer",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-4"
+    },  
+    {
+      "type": "header",
+      "content": "Success screen"
+    },
+    {
+      "type": "richtext",
+      "id": "success_title",
+      "label": "Success title"
+    },
+    {
+      "type": "richtext",
+      "id": "success_text",
+      "label": "Success text"
+    },
+    {
+      "type": "text",
+      "id": "success_link_text",
+      "label": "Success button",
+      "default": "Back to shop"
+    },
+    {
+      "type": "url",
+      "id": "success_link",
+      "label": "Success link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact drawer"
+    }
+  ]
+}
+{% endschema %}

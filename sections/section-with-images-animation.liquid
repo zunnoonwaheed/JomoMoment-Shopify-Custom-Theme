@@ -1,0 +1,197 @@
+{{ 'images-animation.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign alignment = 'align-center'
+  if section.settings.heading_alignment == 'top'
+    assign alignment = 'align-top'
+  elsif section.settings.heading_alignment == 'bottom'
+    assign alignment = 'align-bottom'
+  endif
+-%}
+
+<div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }} image-follow-section {{ alignment }}">
+  <div class="page-width scroll-trigger animate--slide-in">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="image-follow-section-text h0 uppercase">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.image_main != blank -%}
+      <div class="large-up-hide">
+        {{ section.settings.image_main | image_url: width: 1200 | image_tag:
+          sizes: '100vw',
+          fetchpriority: 'high',
+          class: 'main-image'
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- capture array_image -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.image != blank -%}
+        {%- assign index = forloop.index0 -%}
+        {%- if forloop.first -%}
+          <div class="floating-point small-hide medium-hide" style="left: 0px; top: 0;">
+            <div class="floating-wrapper big">
+              {{ block.settings.image | image_url: width: block.settings.image.width, height: block.settings.image.height
+              | image_tag: sizes: '225px', loading: 'lazy', class: 'floating-image' }}
+            </div>
+          </div>
+        {%- else -%}
+          {%- assign left_offset = index | minus: 1 | times: 100 | plus: 300 -%}
+          {%- assign top_offset = index | minus: 1 | times: 50 | plus: 100 -%}
+          <div class="floating-point small-hide medium-hide"
+               style="left: {{ left_offset }}px; top: -{{ top_offset }}px;">
+            <div class="floating-wrapper">
+              {{ block.settings.image | image_url: width: block.settings.image.width, height: block.settings.image.height
+              | image_tag: sizes: '225px', loading: 'lazy', class: 'floating-image' }}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {{ array_image }}
+</div>
+
+
+{%- if section.blocks.size > 0  -%}
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const section = document.querySelector(".image-follow-section");
+      const wrappers = document.querySelectorAll(".floating-point");
+    
+      if (!section || wrappers.length === 0) return;
+    
+      let mouseX = 0, mouseY = 0;
+      let positions = [];
+      let leadingFactor = 0.2;
+      let speedFactor = 0.075;
+      let hideTimeout;
+      let animationStarted = false;
+    
+      const baseX = window.innerWidth - 250;
+      const baseY = 100;
+      const offsetX = 100;
+      const offsetY = 60;
+    
+      wrappers.forEach((wrapper, index) => {
+        const initialX = index === 0 ? baseX : baseX + index * offsetX;
+        const initialY = index === 0 ? baseY : baseY + index * offsetY;
+    
+        positions.push({ x: initialX, y: initialY });
+        wrapper.style.transform = `translate(${initialX}px, ${initialY}px)`;
+        wrapper.style.opacity = "0";
+      });
+    
+      section.addEventListener("mousemove", (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+    
+        clearTimeout(hideTimeout);
+        wrappers.forEach(wrapper => {
+          wrapper.style.opacity = "1";
+        });
+    
+ 
+        if (!animationStarted) {
+          animate();
+          animationStarted = true;
+        }
+      });
+    
+      function animate() {
+        for (let i = 0; i < wrappers.length; i++) {
+          if (i === 0) {
+        
+            positions[i].x += (mouseX - positions[i].x) * leadingFactor;
+            positions[i].y += (mouseY - positions[i].y) * leadingFactor;
+          } else {
+            positions[i].x += (positions[i - 1].x - positions[i].x) * speedFactor;
+            positions[i].y += (positions[i - 1].y - positions[i].y) * speedFactor;
+          }
+    
+          wrappers[i].style.transform = `translate(${positions[i].x}px, ${positions[i].y}px)`;
+        }
+    
+        requestAnimationFrame(animate);
+      }
+    
+      section.addEventListener("mouseleave", () => {
+        hideTimeout = setTimeout(() => {
+          wrappers.forEach(wrapper => {
+            wrapper.style.opacity = "0";
+          });
+        }, 300);
+      });
+    });
+    </script>
+ {%- endif-%} 
+
+{% schema %}
+{
+  "name": "Images animation",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collapsible_content.settings.section_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_main",
+      "label": "Mobile image"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Title",
+      "default": "<p>Section title</p>"
+    },
+    {
+      "type": "radio",
+      "id": "heading_alignment",
+      "label": "Title alignment desktop",
+      "default": "center",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Only for desktop"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Images animation"
+    }
+  ]
+}
+{% endschema %}

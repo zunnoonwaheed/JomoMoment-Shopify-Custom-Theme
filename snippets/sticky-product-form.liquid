@@ -1,0 +1,90 @@
+{% comment %}
+  Custom Product Form Section 
+  Using Web Component: <product-form>
+{% endcomment %}
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+<section class="custom-product-form-section" id="ProductInfo-{{ section.id }}">
+  <div class="custom-product-form-wrapper">
+    <div class="custom-product-form">
+      <div class="product-media">
+        {%- if product.metafields.custom.product_bar_image != blank -%}
+          {{ product.metafields.custom.product_bar_image | image_url: width: 600 | image_tag: fetchpriority: 'high' }}
+        {%- else -%}
+          {{ product.featured_image | image_url: width: 600 | image_tag: fetchpriority: 'high' }}
+        {%- endif -%}
+      </div>
+
+      <div class="product-details">
+        <div class="product-column">
+
+          {% comment %} Price {% endcomment %}
+          <div>
+            <div id="price-{{ section.id }}" role="status">
+              {%- render 'price',
+                product: product,
+                section: section,
+                use_variant: true,
+                show_badges: false,
+                price_class: 'price--small'
+              -%}
+            </div>
+            {% comment %}
+            <div>
+              {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+              {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                {{ form | payment_terms }}
+              {%- endform -%}
+            </div>
+            {% endcomment %}
+          </div>
+          {% comment %} Title {% endcomment %}
+        <h1 class="product-title h5 uppercase">{{ product.title }}</h1>
+        </div>
+
+        {% comment %} Variants {% endcomment %}
+        <div class="product-column">
+          {% render 'product-variant-picker-custom', product: product, section: section, product_form_id: product_form_id, size_chart: size_chart %}
+        </div>
+
+        {%- if product.metafields.custom.color_variant.value != blank -%}
+          <div class="product-column">
+            <fieldset class="js fadded uppercase product-form__input product-form__input--pill">
+              <legend class="custom-form__label">Color</legend>
+                {% for item in product.metafields.custom.color_variant.value %}
+                  {%- liquid
+                    assign this_product = ''
+                    assign product_gid = item.product
+                    assign product_gid_clean = product_gid | replace: '\/', '/' 
+                    assign product_id = product_gid_clean | split: '/' | last | plus: 0 
+                    paginate collections.all.products by 50
+                      for product in collections.all.products
+                        if product.id == product_id
+                           assign this_product = product
+                        endif 
+                      endfor 
+                    endpaginate
+                  -%}
+                  <a href="{{ this_product.url }}" class="card__color-wrapper{% if product.id == this_product.id %} active{% endif %}">
+                    <label class="card__color" style="background-color: {{ item.color }}"></label>
+                  </a>
+                {% endfor %}
+              </fieldset>
+          </div>
+        {% endif -%}
+
+        {% comment %} Button {% endcomment %}
+        <div class="product-column product-column--button">
+          {%- render 'buy-buttons',
+            section: section,
+            product: product,
+            product_form_id: product_form_id,
+            section_id: section.id,
+            show_pickup_availability: false
+          -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

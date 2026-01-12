@@ -1,0 +1,147 @@
+{{ 'draws-content.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<draws-content>
+  <div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+    <div class="draws-content isolate page-width">
+      <ul class="draws-content__popup-links">
+        {%- assign index_links = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.heading != blank -%}
+            {%- assign index_links = index_links | plus: 1 -%}
+            <li class="scroll-trigger animate--slide-in" data-index="{{ index_links }}" data-cascade style="--animation-order: {{ forloop.index0 }};">
+              <span class="uppercase draws-content__popup-label">{{ block.settings.heading }}</span>
+              {%- render 'icon-arrow-right' -%}
+            </li>
+          {%- endif %}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+
+  <div class="draws-content__popup">
+    <div class="draws-content__popup-content">
+      <div class="draws-content__popup-close">
+        <span class="svg-wrapper">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </div>
+      {%- assign index_popup = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.heading != blank -%}
+          {%- assign index_popup = index_popup | plus: 1 -%}
+          <div class="draws-content__popup-text hidden" data-index="{{ index_popup }}">
+            <h3 class="uppercase draws-content__popup-heading">
+              <span>{{ block.settings.heading }}</span>
+            </h3>
+            {%- if block.settings.page != blank or block.settings.row_content != blank -%}
+              <div class="rte draws-content__popup-body inter-font">
+                {{ block.settings.row_content }}
+                {{ block.settings.page.content }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</draws-content>
+
+{% schema %}
+{
+  "name": "Draws content",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collapsible_content.settings.section_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "draw_row",
+      "name": "Draw row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Draw label",
+          "label": "Draw label"
+        },
+        {
+          "type": "richtext",
+          "id": "row_content",
+          "label": "Draw content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Draw page"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Draws content",
+      "blocks": [
+        {
+          "type": "draw_row"
+        },
+        {
+          "type": "draw_row"
+        },
+        {
+          "type": "draw_row"
+        },
+        {
+          "type": "draw_row"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

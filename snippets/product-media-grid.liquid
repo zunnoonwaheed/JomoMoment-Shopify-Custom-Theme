@@ -1,0 +1,24 @@
+
+<div class="main-product__grid">
+  {%- for media in product.media offset:2 -%}
+    {%- liquid
+      if forloop.index == 1 or media.position == 3
+        assign large_image = true
+      else
+        assign large_image = false
+      endif
+    -%}
+    {%- if media.preview_image != blank -%}
+      <div  data-index="{{ forloop.index }}" class="lightbox-trigger main-product__item{% if large_image %} large{% endif %}">
+        {{
+          media.preview_image
+          | image_url: width: 1946
+          | image_tag:
+            loading: 'lazy',
+            sizes: '100vw',
+            widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
+        }}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

@@ -1,0 +1,161 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner_with_product_CmBNqg": {
+      "type": "banner-with-product",
+      "blocks": {
+        "heading_6iNcbK": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>The <br/>choice <br/>you make <br/>for yourself</p>"
+          }
+        },
+        "product_pD98je": {
+          "type": "product",
+          "settings": {
+            "product": "wave-creamy-vanilla-tank-bra",
+            "product_description": "<p>A balanced embrace for body, breath, and ease</p>",
+            "image": "shopify://shop_images/Frame_19.png"
+          }
+        }
+      },
+      "block_order": [
+        "heading_6iNcbK",
+        "product_pD98je"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.banner-with-product {margin-top: 3.4rem; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/222.png",
+        "mobile_image": "shopify://shop_images/Frame_55.png",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "color_scheme": "scheme-449e19c3-20d9-4aca-9d34-89ff0f451e1b"
+      }
+    },
+    "banner_with_product_GenMtL": {
+      "type": "banner-with-product",
+      "blocks": {
+        "heading_K8iwhr": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>A <br/>balance <br/>that allows <br/>privacy</p>"
+          }
+        },
+        "product_gMjkap": {
+          "type": "product",
+          "settings": {
+            "product": "zen-light-grass-leggings",
+            "product_description": "<p>Breathe, stretch, and stay centered in comfort</p>",
+            "image": "shopify://shop_images/Leggings_grean.png"
+          }
+        }
+      },
+      "block_order": [
+        "heading_K8iwhr",
+        "product_gMjkap"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/5e28b56b4cba34e4e74565c49aa5ca0d.jpg",
+        "mobile_image": "shopify://shop_images/Gran_Dina_Back_4_e8f8e5d6-e855-4964-853f-9b71861a4dc9.png",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "color_scheme": "scheme-449e19c3-20d9-4aca-9d34-89ff0f451e1b"
+      }
+    },
+    "product_preview_NTedqb": {
+      "type": "product-preview",
+      "blocks": {
+        "product_variant_tUNJfL": {
+          "type": "product_variant",
+          "settings": {
+            "item_color": "#afa68f",
+            "image_big": "shopify://shop_images/1._Mood_Zen_Soft_Beige_jomo_15-04-20250147_1.webp",
+            "image_small": "shopify://shop_images/topbeige.png",
+            "link": "shopify://products/zen-soft-beige-top-bra"
+          }
+        },
+        "product_variant_7VAWad": {
+          "type": "product_variant",
+          "settings": {
+            "item_color": "#87917c",
+            "image_big": "shopify://shop_images/2.MoodZenLightGrassTopBrajomo15-04-202502951.webp",
+            "image_small": "shopify://shop_images/topgreen.png",
+            "link": "shopify://products/zen-light-grass-top-bra"
+          }
+        },
+        "product_variant_7nhhJp": {
+          "type": "product_variant",
+          "disabled": true,
+          "settings": {
+            "item_color": "#4d523d",
+            "image_big": "shopify://shop_images/image_box_4.webp",
+            "image_small": "shopify://shop_images/image_box_4_mobile.webp",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_variant_tUNJfL",
+        "product_variant_7VAWad",
+        "product_variant_7nhhJp"
+      ],
+      "settings": {
+        "text": "<p>choice you make for yourself</p>",
+        "button_label": "Go to catalog",
+        "button_link": "shopify://collections/all-products",
+        "section_color_scheme": "scheme-3",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "banner_with_product_QGcqdb": {
+      "type": "banner-with-product",
+      "blocks": {
+        "heading_wYhFhw": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p> </p>"
+          }
+        },
+        "product_NycKbM": {
+          "type": "product",
+          "settings": {
+            "product": "wave-ocean-grey-leggings",
+            "product_description": "<p>Soft compression for calm movement and all-day ease</p>",
+            "image": "shopify://shop_images/Leggings_grey.png"
+          }
+        }
+      },
+      "block_order": [
+        "heading_wYhFhw",
+        "product_NycKbM"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Wave_Ocean_Grey_Leggance.webp",
+        "mobile_image": "shopify://shop_images/Frame_17.png",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "color_scheme": "scheme-449e19c3-20d9-4aca-9d34-89ff0f451e1b"
+      }
+    }
+  },
+  "order": [
+    "banner_with_product_CmBNqg",
+    "banner_with_product_GenMtL",
+    "product_preview_NTedqb",
+    "banner_with_product_QGcqdb"
+  ]
+}

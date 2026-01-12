@@ -1,0 +1,10 @@
+{%- if settings.show_shipping_bar -%}
+<!-- Free shipping bar -->
+  <free-shipping-bar class="free-shipping-bar-wrapper" data-value="{{ settings.free_shipping_bar | times: 1 }}">
+    <div class="progress-text-line uppercase"><span class="progress-text"></span><span class="faded-color small-hide">{{ cart.currency.symbol }}{{ settings.free_shipping_bar | times: 1 }}</span></div>
+    <div id="cart-progress-bar" class="progress-bar">
+      <div class="progress"></div>
+    </div>
+    <span class="faded-color medium-hide large-up-hide">{{ cart.currency.symbol }}{{ settings.free_shipping_bar | times: 1 }}</span>
+  </free-shipping-bar>
+{%- endif -%}

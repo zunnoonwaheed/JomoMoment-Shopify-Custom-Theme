@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "size_chart_EK44dC": {
+          "type": "size_chart",
+          "settings": {
+            "heading": "Size guide",
+            "text": "<p>12345</p>",
+            "page": "data-sharing-opt-out"
+          }
+        }
+      },
+      "block_order": [
+        "size_chart_EK44dC"
+      ],
+      "settings": {
+        "title": "<p>Experience effortless support and freedom in every movement. The Zen™ fabric Top Bra feels like a second skin—its softness reminiscent of the morning mist over the ocean, while its flexibility adapts to your natural rhythm of breath. Designed for those who cherish moments of stillness and harmony, it brings balance to both body and mind</p>",
+        "color_scheme": "scheme-3",
+        "transparent_header": true,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "image_slider_with_popups_pDiiGJ": {
+      "type": "image-slider-with-popups",
+      "blocks": {
+        "image_6JFwpg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/slide1.webp"
+          }
+        },
+        "image_pKAYkR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/slide1.webp"
+          }
+        },
+        "image_47McgL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/slide1.webp"
+          }
+        },
+        "popup_qEHtNE": {
+          "type": "popup",
+          "settings": {
+            "heading": "Description",
+            "text": "<p>The minimalist cut gently embraces your figure, providing delicate support without pressure, while the breathable texture keeps you feeling fresh all day. Whether it's meditation at sunrise, a barefoot walk on warm sand, or a cozy evening at home—this bra moves with your inner calm<br/><br/><strong>Allow yourself to dissolve into the moment</strong></p>",
+            "page": ""
+          }
+        },
+        "popup_LKqeBM": {
+          "type": "popup",
+          "settings": {
+            "heading": "size guide",
+            "text": "<p>Sateen has a silky smooth finish that feels soft and cozy against your skin. 100% cotton sateen 300 thread count.Sateen has a silky smooth finish that feels soft and cozy against your skin. 100% cotton sateen 300 thread count.Sateen has a silky smooth finish that feels soft and cozy against your skin. 100% cotton sateen 300 thread count.</p>",
+            "page": ""
+          }
+        },
+        "popup_TMbVEQ": {
+          "type": "popup",
+          "settings": {
+            "heading": "Fabric & Care",
+            "text": "<p><strong>Fabric&Care:</strong></p><ul><li>Recycled 78% Nylon, 22% Spandex</li><li>Do Not Bleach</li><li>Do Not Iron</li><li>Machine Wash Cold With Like Colors</li><li>Remove Promptly</li><li>Tumble Dry Low</li></ul>",
+            "page": ""
+          }
+        },
+        "popup_dMLwEj": {
+          "type": "popup",
+          "settings": {
+            "heading": "Fit",
+            "text": "<p>With a touch as soothing as morning mist, ZenTouch fabric provides unparalleled softness and support. Its adaptive nature embraces your body with a balance of comfort and elegance, making it ideal for mindful movement and everyday serenity</p><p><strong>HOW TO MEASURE</strong></p><p>• <strong>Bust:</strong> Place the measuring tape around the fullest part of your chest directly under your arms.<br/>• <strong>Waist:</strong> Measure around your natural waistline at belly button level.<br/>• <strong>Hips:</strong> Measure around the fullest part of your body at the top of your leg.<br/>• <strong>Inseam:</strong> With no shoes on, measure from the groin down to the floor.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_6JFwpg",
+        "image_pKAYkR",
+        "image_47McgL",
+        "popup_qEHtNE",
+        "popup_LKqeBM",
+        "popup_TMbVEQ",
+        "popup_dMLwEj"
+      ],
+      "settings": {
+        "title_color": "#ffffff",
+        "title": "<p>The<br/>choice <br/>makefor <br/>yourself</p>",
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 60
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "custom_css": [
+        "h2 {text-transform: uppercase; font-size: 3.2rem; line-height: 1; max-width: 20rem;}",
+        "@media screen and (min-width: 990px) {h2 {font-size: 6.2rem; max-width: 40rem; }}"
+      ],
+      "settings": {
+        "heading": "choice Your item",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 60,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_slider_with_popups_pDiiGJ",
+    "related-products"
+  ]
+}

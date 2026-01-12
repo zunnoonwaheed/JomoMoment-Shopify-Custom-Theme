@@ -1,0 +1,222 @@
+{{ 'section-product-preview.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 1.33 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+-%}
+<product-preview>
+  <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
+    <div class="page-width">
+      <div class="product-preview isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div class="product-preview__wrapper">
+          <div class="product-preview__images">
+            {%- for block in section.blocks -%}
+              {% liquid
+                if forloop.first 
+                  assign class = 'product-preview__image'
+                else
+                  assign class = 'product-preview__image image-hidden'
+                endif
+              %}
+
+              {%- if block.settings.image_big != blank -%}
+                {%- if block.settings.image_big != blank -%}
+                  {%- assign widths = '165, 360, 535, 750, 1070, 1500' -%}
+                  {%- capture sizes -%}
+                    (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
+                    (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
+                  {%- endcapture -%}
+                  {{
+                    block.settings.image_big
+                    | image_url: width: 1500
+                    | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority, class: class, data-index: forloop.index
+                  }}
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="product-card-link">
+                      <span class="visually-hidden">Go to product</span>
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="product-preview__content full-width">
+            <div class="product-preview__switcher">
+              <div class="product-preview__image-small">
+                {%- assign widths = '152, 390' -%}
+                  {%- capture sizes -%}
+                    (min-width: 750px) 390px, 152px
+                  {%- endcapture -%}
+                {%- for block in section.blocks -%}
+                  {% liquid
+                    if forloop.first 
+                      assign class = 'product-preview__image'
+                    else
+                      assign class = 'product-preview__image image-hidden'
+                    endif
+                  %}
+                  {%- if block.settings.image_small != blank -%}
+                    {{
+                      block.settings.image_small
+                      | image_url: width: block.settings.image_small.width
+                      | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority, class: class, data-index: forloop.index
+                    }}
+                    {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="product-card-link">
+                      <span class="visually-hidden">Go to product</span>
+                    </a>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="product-preview__actions">
+                <div class="product-preview__label uppercase">
+                  {{ section.settings.text }}
+                </div>
+                <div class="product-preview__checkboxes">
+                  {%- for block in section.blocks -%}
+                    <label class="product-preview__color-wrapper" style="--swatch-color: {{ block.settings.item_color }}">
+                      <input
+                        type="radio"
+                        name="product-preview-color"
+                        class="product-preview__color"
+                        data-index="{{ forloop.index }}"
+                        {% if forloop.first %}checked{% endif %}>
+                      <span class="product-preview__color-dot"></span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+                {%- if section.settings.button_label != blank -%}
+                  <a href="{{ section.settings.button_link }}" class="product-preview__button button">
+                    {{ section.settings.button_label }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</product-preview>
+
+{% schema %}
+{
+  "name": "Product preview",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Switch Label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "t:sections.image-with-text.blocks.text.settings.text.default",
+      "label": "t:sections.image-with-text.blocks.text.settings.text.label"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "t:sections.image-with-text.blocks.button.settings.button_label.default",
+      "label": "t:sections.image-with-text.blocks.button.settings.button_label.label",
+      "info": "t:sections.image-with-text.blocks.button.settings.button_label.info"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.image-with-text.blocks.button.settings.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image-with-text.settings.header_colors.content"
+    },        
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_variant",
+      "name": "Product variant",
+      "settings": [
+        {
+          "type": "color",
+          "id": "item_color",
+          "label": "Item color",
+          "default": "#000000",
+        },
+        {
+          "type": "image_picker",
+          "id": "image_big",
+          "label": "Big image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_small",
+          "label": "Small image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product preview"
+    }
+  ]
+}
+{% endschema %}

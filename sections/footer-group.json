@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "link_list_7bcHGg": {
+          "type": "link_list",
+          "settings": {
+            "heading": "menu",
+            "menu": "footer"
+          }
+        },
+        "link_list_icz4Fb": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "footer-terms"
+          }
+        },
+        "brand_information_jCq4pA": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "image_TNeiyY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/jomo-big-logo.webp",
+            "image_width": 530,
+            "alignment": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_list_7bcHGg",
+        "link_list_icz4Fb",
+        "brand_information_jCq4pA",
+        "image_TNeiyY"
+      ],
+      "settings": {
+        "color_scheme": "scheme-c3480421-a990-407b-94ba-996b7a276743",
+        "newsletter_enable": true,
+        "newsletter_heading": "Join our community",
+        "newsletter_description": "<p>By clicking ‘Submit’ you agree to our <a href=\"/pages/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a> and <a href=\"/pages/terms-of-service\" title=\"Terms of Service\">Terms and Conditions</a>.</p>",
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "show_policy": false,
+        "margin_top": 0,
+        "padding_top": 100,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

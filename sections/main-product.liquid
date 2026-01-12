@@ -1,0 +1,246 @@
+<product-info
+  id="MainProduct-{{ section.id }}"
+  class="main-product section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}{% if section.settings.transparent_header %} transparent-header{% endif %}"
+  data-section="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-update-url="true"
+  data-url="{{ product.url }}"
+>
+  {{ 'section-main-product-new.css' | asset_url | stylesheet_tag }}
+
+  <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      {% unless section.settings.transparent_header %}
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      {% endunless %}
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        {% unless section.settings.transparent_header %}
+        padding-top: {{ section.settings.padding_top }}px;
+        {% endunless %}
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  {%- for block in section.blocks-%}
+    {%- if block.settings.text != blank or block.settings.page != blank -%}
+      {%- capture size_chart -%}
+        <div class="size-chart__icon">
+          {%- render 'icon-size-guide' -%}
+        </div>
+      {%- endcapture -%}
+      <div class="size-chart__popup">
+        <div class="size-chart__popup-content">
+          <div class="size-chart__popup-close">
+            <span class="svg-wrapper">
+              {{- 'icon-close.svg' | inline_asset_content -}}
+            </span>
+          </div>
+          <div class="size-chart__popup-text">
+            {%- if block.settings.heading != blank -%} 
+              <h3 class="uppercase size-chart__popup-heading">{{ block.settings.heading }}</h3>
+            {%- endif -%}
+            <div class="rte size-chart__popup-body">
+              {%- if block.settings.text != blank -%}
+                {{ block.settings.text }}
+              {%- endif -%}
+              {%- if block.settings.page != blank -%}
+                {{ block.settings.page.content }}
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+  <div class="main-product__media-main-wrapper">
+    <div class="main-product__media-main">
+      {%- liquid
+        assign mobile_preview = product.metafields.custom.product_mobile_image
+         if mobile_preview != blank 
+          assign has_mobile_preview = 'mobile-hide'
+        else
+          assign has_mobile_preview = ''
+         endif  
+      -%}
+      {%- if product.media[1].preview_image != blank -%}
+        {{
+          product.media[1].preview_image
+          | image_url: width: 1946
+          | image_tag:
+            sizes: '100vw',
+            widths: '600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+            fetchpriority: 'high',
+            class: has_mobile_preview
+            
+        }}
+      {%- else -%}  
+        {{
+          product.featured_image
+          | image_url: width: 1946
+          | image_tag:
+            sizes: '100vw',
+            widths: '600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+            fetchpriority: 'high'
+        }}
+      {%- endif -%}
+      {%- if mobile_preview -%}
+        {{
+          mobile_preview
+          | image_url: width: 1946
+          | image_tag:
+            sizes: '100vw',
+            widths: '600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+            fetchpriority: 'high',
+            class: 'mobile-preview'
+        }}
+      {%- endif -%}
+    </div>
+
+    {%- render 'sticky-product-form', product: product, section: section, size_chart: size_chart -%}
+  </div>
+  <div class="product-page-width">
+    {% if section.settings.title != blank %}
+      <div class="main-product__description">{{ section.settings.title }}</div>
+    {% endif %}
+    {%- if product.media.size > 1 -%}
+      <div class="main-product__media">
+        {% render 'product-media-grid', variant_images: variant_images %}
+      </div>
+    {%- endif -%}
+  </div>
+ 
+  {%- liquid
+    if product.selected_or_first_available_variant.featured_media
+      assign seo_media = product.selected_or_first_available_variant.featured_media
+    else
+      assign seo_media = product.featured_media
+    endif
+  -%}
+
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-modal__inner">
+      <button
+          class="drawer__close lightbox-close"
+          type="button"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+        <span class="svg-wrapper">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <div class="loading__spinner lightbox-modal__spinner">
+        {{ 'loading-spinner.svg' | inline_asset_content }}
+      </div>
+      {%- for media in product.media offset:2 -%}
+        <img data-index="{{ forloop.index }}" src="{{ media.preview_image | image_url: width: 1946 }}" loading="lazy" class="lightbox-content" id="lightbox-img" alt="{{ media.preview_image.alt }}">
+      {%- endfor -%}
+      <div class="lightbox-modal__navigation">
+        <button class="lightbox-modal__prev" aria-label="{{ 'accessibility.previous' | t }}">
+          <span class="svg-wrapper">
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </span>
+        </button>
+        <button class="lightbox-modal__next" aria-label="{{ 'accessibility.next' | t }}">
+          <span class="svg-wrapper">
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+      <div class="lightbox-modal__dots">
+        {%- for media in product.media offset:2 -%}
+          <span class="lightbox-modal__dot" data-index="{{ forloop.index }}"></span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</product-info>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "size_chart",
+      "name": "Size chart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Size guide",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "id": "page",
+          "type": "page",
+          "label": "t:sections.main-product.blocks.popup.settings.page.label"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "product title"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header",
+      "label": "Allow transparent header",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

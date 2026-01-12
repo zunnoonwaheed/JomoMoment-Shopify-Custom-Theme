@@ -1,0 +1,78 @@
+.image-follow-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-follow-section .page-width {
+  width: 100%;
+}
+
+.image-follow-section-text {
+  font-size: 5.2rem;
+  line-height: 1;
+  margin: 8rem 0 5rem;
+}
+
+@media screen and (min-width: 990px) {
+  .image-follow-section {
+    height: 82dvh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-follow-section.align-top {
+    align-items: flex-start;
+  }
+
+  .image-follow-section.align-bottom {
+    align-items: flex-end;
+  }
+
+  .image-follow-section-text {
+    font-size: 15rem;
+    line-height: 15.4rem;
+    letter-spacing: -.1rem;
+    margin: 0;
+  }
+}
+
+.floating-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-wrapper {
+  height: 15rem;
+  width: 15rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-wrapper.big {
+  height: 38rem;
+  width: 31rem;
+}
+
+.floating-image {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+.main-image {
+  object-fit: cover;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}

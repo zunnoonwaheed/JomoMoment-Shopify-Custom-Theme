@@ -1,0 +1,135 @@
+{% comment %}
+  Renders a megamenu for the header.
+
+  Usage:
+  {% render 'header-mega-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    <li class="mobile-menu-drawer large-up-hide">
+      <a href="/" class="menu-drawer-container" aria-label="{{ 'sections.header.menu' | t }}">
+        <img src="{{- 'WATERMARK_JOMO.svg' | asset_url -}}" width="20px" height="28px" alt="menu">
+      </a>
+    </li>
+    {%- if section.settings.menu != blank and section.settings.disable_drawer_menu == false -%}
+      {% render 'header-drawer' %}
+    {%- endif -%}
+    {%- for link in section.settings.menu.links -%}
+      {% unless forloop.first and section.settings.disable_drawer_menu == false %}
+        <li class="mega-menu large-up-hide">
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        </li>
+      {% endunless %}
+      <li class="mega-menu medium-hide small-hide" id="Details-HeaderMenu-{{ forloop.index }}">
+        {%- if link.links != blank -%}
+          <span
+            id="HeaderMenu-{{ link.handle }}"
+            class="header__menu-item list-menu__item link focus-inset{%- if link.current %} header__active-menu-item{% endif %}"
+          >
+            {{- link.title | escape -}}
+          </span>
+          <div
+            id="MegaMenu-Content-{{ forloop.index }}"
+            class="mega-menu__content"
+            tabindex="-1"
+          >
+            <div class="mega-menu__wrap color-{{ section.settings.menu_color_scheme }} gradient motion-reduce">
+              <ul
+                class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                role="list"
+              >
+                {%- for childlink in link.links -%}
+                  {% assign img_handle = childlink.url | split: '/' | last %}
+                  <li class="mega-menu__item" data-image-url="{{ all_products[img_handle].featured_image | image_url }}">
+                    <a
+                      id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                      href="{{ childlink.url }}"
+                      class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                      {% if childlink.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ childlink.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+                <li class="mega-menu__see-all">
+                  <a href="{{ link.url }}" class="button button--secondary button--small">see all</a>
+                </li>
+              </ul>
+              <div class="mega-menu__images">
+                {%- for block in section.blocks -%}
+                  {% if block.type == 'mega_image' %}
+                    {%- assign title = link.title | escape | downcase -%}
+                    {%- assign settings_title = block.settings.title | escape | downcase -%}
+                    {%- if title == settings_title and block.settings.image != blank -%}
+                      <img src="{{ block.settings.image | image_url: width: block.settings.image.width, height: block.settings.image.height }}" alt="{{ block.settings.image.alt }}" 
+                        width="170" height="260" loading="lazy" class="mega-menu__image">
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
+
+<script>
+  document.querySelectorAll('.mega-menu').forEach(menu => {
+    const image = menu.querySelector('.mega-menu__image');
+    if (image) {
+      const defaultSrc = image.src;
+      let resetTimeout;
+
+      menu.querySelectorAll('[data-image-url]').forEach(item => {
+        item.addEventListener('mouseenter', () => {
+          clearTimeout(resetTimeout);
+          const newSrc = item.dataset.imageUrl;
+          image.src = newSrc;
+        });
+
+        item.addEventListener('mouseleave', () => {
+          resetTimeout = setTimeout(() => {
+            image.src = defaultSrc;
+          }, 150);
+        });
+      });
+    }
+  });
+</script>
